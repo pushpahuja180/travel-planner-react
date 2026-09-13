@@ -6,6 +6,7 @@ function App() {
     startDate: "",
     endDate: ""
   }); 
+  const [search, setSearch] = useState("");
   const [editIndex, setEditIndex] = useState(null);
 
   // ✅ Load from localStorage
@@ -56,12 +57,22 @@ function App() {
   const editTrip = (index) => {
   setTrip(trips[index]);
   setEditIndex(index);
- };
+ };  
+   const today = new Date();
+
+const currentDate = today.toLocaleDateString("en-GB", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
 
   return (
     <div style={styles.container}>
       <h1 style={styles.title}>✈️ Travel Planner</h1>
-
+             <p style={styles.today}>
+              📅 {currentDate}
+             </p>
       <div style={styles.card}>
         <input
           name="destination"
@@ -88,18 +99,28 @@ function App() {
         />
 
           <button onClick={addTrip} style={styles.button}>
-            {editIndex !== null ? "Update Trip" : "Add Trip"}
+            ✈️{editIndex !== null ? "Update Trip" : "Add Trip"}
 </button>
-  ✈️ Add Trip
+    
  
       </div>
-
+        <input
+  type="text"
+  placeholder="🔍 Search Destination..."
+  value={search}
+  onChange={(e) => setSearch(e.target.value)}
+  style={styles.input}
+/>
       <h2 style={styles.subtitle}>Your Trips</h2>
 
       {trips.length === 0 ? (
         <p style={styles.empty}>No trips added yet</p>
       ) : (
-        trips.map((t, index) => (
+         trips
+  .filter((t) =>
+    t.destination.toLowerCase().includes(search.toLowerCase())
+  )
+  .map((t, index) => (
           <div key={index} style={styles.tripCard}>
             <h3>{t.destination}</h3>
             <p>
@@ -136,6 +157,14 @@ backgroundSize: "cover",
 backgroundPosition: "center",
     minHeight: "100vh"
   },
+  today: {
+  textAlign: "center",
+  color: "#555",
+  fontSize: "16px",
+  marginTop: "-10px",
+  marginBottom: "20px",
+  fontWeight: "500",
+},
 
   title: {
     textAlign: "center",
